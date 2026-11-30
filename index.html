@@ -159,7 +159,6 @@
               </div>
             </div>
           </div>
-          <p class="portrait-caption">✨ Chạm hoặc nghiêng ảnh để xem hiệu ứng Hologram</p>
         </div>
       </div>
     </section>
@@ -202,11 +201,11 @@
       </div>
     </section>
 
-    <!-- SECTION 3: HOANG-GPT / TRỢ LÝ AI CHÚC MỪNG SINH NHẬT (TƯƠNG TÁC CHÍNH) -->
+    <!-- SECTION 3: HOÀNG-GEMINI / TRỢ LÝ AI CHÚC MỪNG SINH NHẬT (TƯƠNG TÁC CHÍNH) -->
     <section id="ai-copilot" class="ai-section" aria-label="Trợ lý AI tạo lời chúc">
       <div class="section-header">
         <span class="section-tag">// FHM.ADG_GENERATIVE_AI</span>
-        <h3 class="section-title">Hoàng-GPT • Trợ Lý AI Mừng Sinh Nhật</h3>
+        <h3 class="section-title">Hoàng-Gemini • Trợ Lý AI Mừng Sinh Nhật</h3>
       </div>
 
       <div class="ai-chat-window">
@@ -218,9 +217,14 @@
           </div>
           <div class="ai-model-selector">
             <span class="model-spark">✦</span>
-            <span>Model: <strong>HoangPN1-Ultra-AI</strong></span>
+            <span>Model: <strong id="ai-model-name">HoangPN1 × Gemini AI</strong></span>
           </div>
-          <span class="ai-latency">⚡ 12ms</span>
+          <div class="ai-header-actions">
+            <span id="ai-latency" class="ai-latency" title="Trạng thái kết nối AI">⚡ AI Ready</span>
+            <button id="btn-clear-chat" type="button" class="ai-reset-btn" title="Làm mới cuộc trò chuyện" aria-label="Làm mới cuộc trò chuyện">
+              ↻ Mới
+            </button>
+          </div>
         </div>
 
         <!-- Vùng hiển thị hội thoại AI -->
@@ -228,7 +232,7 @@
           <div class="chat-msg chat-ai">
             <div class="chat-avatar">🤖</div>
             <div class="chat-bubble">
-              Xin chào <strong>Anh Phạm Ngọc Hoàng</strong>! Em là AI Agent chuyên biệt của <strong>FHM.ADG</strong>. Hãy chọn một câu lệnh (Prompt) bên dưới hoặc nhập từ khóa bất kỳ để em xuất bản lời chúc dành riêng cho Anh nhé! ✨
+              <div class="chat-text">Xin chào! Mình là <strong>Hoàng-Gemini</strong> của đại gia đình <strong>FHM.ADG</strong>. Hãy chọn nhanh một chủ đề bên dưới hoặc nhập tên bạn / ý tưởng bất kỳ <em>(VD: "Anh Tuấn team AI chúc sếp thắng lớn", "Làm thơ lục bát tặng anh Hoàng")</em> để mình sáng tác lời chúc độc bản nhé! ✨</div>
             </div>
           </div>
         </div>
@@ -258,10 +262,11 @@
             type="text"
             id="ai-custom-input"
             class="ai-input"
-            placeholder="Nhập prompt cho Sếp (VD: sức khỏe, AI, thắng dự án...)"
+            maxlength="500"
+            placeholder="Nhập yêu cầu cho AI (VD: Team Java chúc sếp, làm thơ 4 chữ...)"
             autocomplete="off"
           />
-          <button type="submit" class="ai-send-btn" aria-label="Gửi câu lệnh AI">
+          <button id="ai-send-btn" type="submit" class="ai-send-btn" aria-label="Gửi câu lệnh AI">
             <span>Gửi ✦</span>
           </button>
         </form>

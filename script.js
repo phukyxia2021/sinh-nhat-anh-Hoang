@@ -468,119 +468,320 @@
   });
 
   /* ------------------------------------------------------------------------
-   * 5. HOÀNG-GPT: TRỢ LÝ AI TẠO LỜI CHÚC THÔNG MINH (STREAMING TEXT)
+   * 5. HOÀNG-GEMINI: TRỢ LÝ AI TẠO LỜI CHÚC THÔNG MINH (GOOGLE GEMINI LIVE API)
    * ------------------------------------------------------------------------ */
   const aiChatBody = document.getElementById("ai-chat-body");
   const aiPromptForm = document.getElementById("ai-prompt-form");
   const aiCustomInput = document.getElementById("ai-custom-input");
+  const aiSendBtn = document.getElementById("ai-send-btn");
+  const aiLatencyEl = document.getElementById("ai-latency");
+  const aiModelNameEl = document.getElementById("ai-model-name");
+  const btnClearChat = document.getElementById("btn-clear-chat");
   const promptChips = document.querySelectorAll(".prompt-chip");
+
+  const INITIAL_WELCOME_HTML =
+    'Xin chào! Mình là <strong>Hoàng-Gemini</strong> của đại gia đình <strong>FHM.ADG</strong>. Hãy chọn nhanh một chủ đề bên dưới hoặc nhập tên bạn / ý tưởng bất kỳ <em>(VD: "Anh Tuấn team AI chúc sếp thắng lớn", "Làm thơ lục bát tặng anh Hoàng")</em> để mình sáng tác lời chúc độc bản nhé! ✨';
 
   const PRESET_PROMPTS = {
     vision: {
       question: "Hãy viết lời chúc tầm nhìn AI-First Leader dành cho Anh Phạm Ngọc Hoàng!",
-      answer:
-        "🤖 [FHM-GPT Analysis Complete]\n\nChúc mừng sinh nhật Anh Phạm Ngọc Hoàng — vị Giám đốc tiên phong đưa tư duy AI vào từng dòng code và quy trình sản xuất phần mềm tại FHM.ADG!\n\nTuổi mới chúc Anh luôn giữ vững ngọn lửa công nghệ, mỗi quyết định chiến lược đều sắc bén như mô hình AI thế hệ mới nhất, dẫn dắt FHM.ADG chinh phục những siêu dự án toàn cầu! 🚀🧡"
+      aiPrompt:
+        "Hãy sáng tác một lời chúc mừng sinh nhật thật ấn tượng, truyền cảm hứng dành cho Anh Phạm Ngọc Hoàng — Giám đốc đơn vị FHM.ADG với tầm nhìn AI-First Leader tiên phong ứng dụng AI vào kỹ thuật phần mềm.",
+      fallback:
+        "🤖 [Hoàng-Gemini Analysis Complete]\n\nChúc mừng sinh nhật **Anh Phạm Ngọc Hoàng** — vị Giám đốc tiên phong đưa tư duy AI vào từng dòng code và quy trình sản xuất phần mềm tại **FHM.ADG**!\n\nTuổi mới chúc Anh luôn giữ vững ngọn lửa công nghệ, mỗi quyết định chiến lược đều sắc bén như mô hình AI thế hệ mới nhất, dẫn dắt FHM.ADG chinh phục những siêu dự án toàn cầu! 🚀🧡"
     },
     code: {
       question: "Review 'Source Code' tuổi mới của Sếp Hoàng giúp anh em với!",
-      answer:
-        "✅ Code Review: Phạm_Ngọc_Hoàng_v2026.ts — LGTM (100/100)!\n\n• Architecture: Vững vàng, bản lĩnh, tầm nhìn xa.\n• AI Integration: 1000% — Biến bài toán khó thành giải pháp siêu tốc.\n• Bugs & Stress: Đã refactor về 0.\n• Output tuổi mới: Sức khỏe dồi dào + Hạnh phúc viên mãn + FHM.ADG tăng trưởng bùng nổ! 💻✨"
+      aiPrompt:
+        "Hãy viết một bản 'Code Review' hài hước, sáng tạo kiểu lập trình viên (chấm điểm Architecture, AI Integration, Zero Bug, Uptime sức khỏe, Hạnh phúc) để chúc mừng sinh nhật Sếp Phạm Ngọc Hoàng — Giám đốc FHM.ADG.",
+      fallback:
+        "✅ Code Review: **Phạm_Ngọc_Hoàng_v2026.ts** — LGTM (100/100)!\n\n• Architecture: Vững vàng, bản lĩnh, tầm nhìn xa.\n• AI Integration: 1000% — Biến bài toán khó thành giải pháp siêu tốc.\n• Bugs & Stress: Đã refactor về 0.\n• Output tuổi mới: Sức khỏe dồi dào + Hạnh phúc viên mãn + FHM.ADG tăng trưởng bùng nổ! 💻✨"
     },
     business: {
       question: "Dự báo KPI, doanh số và vận may của FHM.ADG trong tuổi mới của Sếp!",
-      answer:
-        "📈 [AI Predictive Forecast cho FHM.ADG]\n\nDựa trên dữ liệu lãnh đạo xuất sắc của Anh Phạm Ngọc Hoàng, mô hình AI dự báo trong tuổi mới:\n1. Hợp đồng lớn & Khách hàng chiến lược: Tăng trưởng cấp số nhân.\n2. Năng suất lập trình bằng AI của đơn vị: Đạt đỉnh cao mới.\n3. Chỉ số hài lòng khách hàng (CSAT) & Tinh thần anh em: Tuyệt đối 5 sao! 🌟🏆"
+      aiPrompt:
+        "Đóng vai mô hình AI dự báo tăng trưởng, hãy viết lời chúc mừng sinh nhật Anh Phạm Ngọc Hoàng kèm dự báo vui nhộn, bùng nổ về KPI, siêu dự án, doanh số và độ gắn kết anh em FHM.ADG trong tuổi mới của Sếp.",
+      fallback:
+        "📈 [AI Predictive Forecast cho FHM.ADG]\n\nDựa trên dữ liệu lãnh đạo xuất sắc của **Anh Phạm Ngọc Hoàng**, mô hình AI dự báo trong tuổi mới:\n1. Hợp đồng lớn & Khách hàng chiến lược: Tăng trưởng cấp số nhân.\n2. Năng suất lập trình bằng AI của đơn vị: Đạt đỉnh cao mới.\n3. Chỉ số hài lòng khách hàng (CSAT) & Tinh thần anh em: Tuyệt đối 5 sao! 🌟🏆"
     },
     poem: {
       question: "Hãy sáng tác một bài thơ công nghệ & AI tặng sinh nhật Anh Hoàng!",
-      answer:
-        "🎂 Thơ AI tặng Sếp Hoàng:\n\n\"FHM rạng rỡ sắc cam hồng,\nADG vững bước thỏa ước mong.\nAnh Hoàng chèo lái đầy tâm huyết,\nLập trình, AI — sếp quá thông!\n\nTuổi mới chúc Anh nhiều thắng lợi,\nCode mượt, dự án chạy băng băng.\nSức khỏe, niềm vui luôn ngập lối,\nVạn sự hanh thông, vạn ánh trăng!\" 🧡🤖"
+      aiPrompt:
+        "Hãy sáng tác một bài thơ 8 câu gieo vần thật hay, vui tươi, mang đậm chất công nghệ phần mềm, AI và sắc cam FPT để chúc mừng sinh nhật Anh Phạm Ngọc Hoàng — Giám đốc FHM.ADG.",
+      fallback:
+        "🎂 Thơ tặng Sếp Hoàng:\n\n\"FHM rạng rỡ sắc cam hồng,\nADG vững bước thỏa ước mong.\nAnh Hoàng chèo lái đầy tâm huyết,\nLập trình, AI — sếp quá thông!\n\nTuổi mới chúc Anh nhiều thắng lợi,\nCode mượt, dự án chạy băng băng.\nSức khỏe, niềm vui luôn ngập lối,\nVạn sự hanh thông, vạn ánh trăng!\" 🧡🤖"
     }
   };
 
   function generateSmartCustomReply(userText) {
     const lower = userText.toLowerCase();
     if (lower.includes("sức khỏe") || lower.includes("khoẻ") || lower.includes("khỏe")) {
-      return `🛡️ [AI Health Booster cho Anh Hoàng]\n\nTheo yêu cầu "${userText}": Chúc Anh Phạm Ngọc Hoàng tuổi mới có hệ miễn dịch chuẩn Enterprise, năng lượng pin luôn 100%, ngủ ngon không lo cảnh báo hệ thống, thể thao dẻo dai để dẫn dắt FHM.ADG đường dài! 💪🧡`;
+      return `🛡️ [AI Health Booster cho Anh Hoàng]\n\nTheo yêu cầu "${userText}": Chúc **Anh Phạm Ngọc Hoàng** tuổi mới có hệ miễn dịch chuẩn Enterprise, năng lượng pin luôn 100%, ngủ ngon không lo cảnh báo hệ thống, thể thao dẻo dai để dẫn dắt **FHM.ADG** đường dài! 💪🧡`;
     }
     if (lower.includes("bia") || lower.includes("nhậu") || lower.includes("tiệc") || lower.includes("100%")) {
-      return `🍻 [Party Protocol Activated]\n\nAI đã phân tích từ khóa "${userText}": Hôm nay riêng chúc mừng sinh nhật Giám đốc Phạm Ngọc Hoàng, mọi KPI tạm gác sang một bên để anh em FHM.ADG nâng ly chúc Sếp tuổi mới rực rỡ, vui hết nấc! 🥂🎉`;
+      return `🍻 [Party Protocol Activated]\n\nAI đã phân tích từ khóa "${userText}": Hôm nay riêng chúc mừng sinh nhật **Giám đốc Phạm Ngọc Hoàng**, mọi KPI tạm gác sang một bên để anh em **FHM.ADG** nâng ly chúc Sếp tuổi mới rực rỡ, vui hết nấc! 🥂🎉`;
     }
     if (lower.includes("dự án") || lower.includes("khách hàng") || lower.includes("tiền") || lower.includes("lương") || lower.includes("thưởng")) {
-      return `💎 [FHM.ADG Growth Engine]\n\nVới prompt "${userText}": Chúc Anh Hoàng tuổi mới ký đâu thắng đó, dự án phần mềm mở rộng liên tục, margin vượt chuẩn, đưa FHM.ADG trở thành ngôi sao sáng nhất FPT Software! 🚀💰`;
+      return `💎 [FHM.ADG Growth Engine]\n\nVới prompt "${userText}": Chúc **Anh Hoàng** tuổi mới ký đâu thắng đó, dự án phần mềm mở rộng liên tục, margin vượt chuẩn, đưa **FHM.ADG** trở thành ngôi sao sáng nhất FPT Software! 🚀💰`;
     }
-    return `✨ [HoangPN1-Ultra-AI Response]\n\nTừ cảm hứng "${userText}": Kính chúc Anh Phạm Ngọc Hoàng — Giám đốc FHM.ADG một tuổi mới bứt phá ngoạn mục! Chúc đam mê lập trình và trí tuệ nhân tạo luôn mang lại cho Anh thật nhiều niềm vui, thành tựu lớn và hạnh phúc trọn vẹn bên gia đình cùng tập thể FHM.ADG! 🤖🎂🧡`;
+    return `✨ [HoangPN1-Ultra-AI]\n\nTừ cảm hứng "${userText}": Kính chúc **Anh Phạm Ngọc Hoàng** — Giám đốc **FHM.ADG** một tuổi mới bứt phá ngoạn mục! Chúc đam mê lập trình và trí tuệ nhân tạo luôn mang lại cho Anh thật nhiều niềm vui, thành tựu lớn và hạnh phúc trọn vẹn bên gia đình cùng tập thể FHM.ADG! 🤖🎂🧡`;
   }
 
-  let isStreamingAI = false;
+  function escapeHtml(str) {
+    return str
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
 
-  function appendChatMessage(role, content, stream = false) {
+  function formatSafeAIMessage(rawText) {
+    let safe = escapeHtml(rawText);
+    safe = safe.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+    safe = safe.replace(/(^|[^*])\*([^*\n]+)\*/g, "$1<em>$2</em>");
+    return safe;
+  }
+
+  let isBusyAI = false;
+  let chatHistory = [];
+
+  function setAIControlsDisabled(disabled) {
+    isBusyAI = disabled;
+    if (aiSendBtn) aiSendBtn.disabled = disabled;
+    promptChips.forEach((chip) => {
+      chip.disabled = disabled;
+    });
+  }
+
+  function setAIStatusBadge(online, latencyMs) {
+    if (!aiLatencyEl) return;
+    if (online) {
+      aiLatencyEl.classList.remove("is-offline");
+      aiLatencyEl.textContent = latencyMs ? `⚡ ${(latencyMs / 1000).toFixed(1)}s • Gemini` : "⚡ Gemini Live";
+      aiLatencyEl.title = "Đang kết nối trực tiếp với Google Gemini AI";
+      if (aiModelNameEl) aiModelNameEl.textContent = "HoangPN1 × Gemini AI";
+    } else {
+      aiLatencyEl.classList.add("is-offline");
+      aiLatencyEl.textContent = "⚡ Chế độ dự phòng";
+      aiLatencyEl.title = "Chưa cấu hình GEMINI_API_KEY hoặc đang mở offline — tự động dùng bộ lời chúc thông minh có sẵn";
+    }
+  }
+
+  async function checkAIHealth() {
+    if (window.location.protocol === "file:") {
+      setAIStatusBadge(false);
+      return;
+    }
+    try {
+      const res = await fetch("/api/chat", { method: "GET" });
+      if (!res.ok) {
+        setAIStatusBadge(false);
+        return;
+      }
+      const info = await res.json();
+      setAIStatusBadge(Boolean(info && info.configured));
+    } catch {
+      setAIStatusBadge(false);
+    }
+  }
+
+  checkAIHealth();
+
+  function appendUserBubble(text) {
     const row = document.createElement("div");
-    row.className = `chat-msg ${role === "user" ? "chat-user" : "chat-ai"}`;
+    row.className = "chat-msg chat-user";
 
     const avatar = document.createElement("div");
     avatar.className = "chat-avatar";
-    avatar.textContent = role === "user" ? "🧑‍💻" : "🤖";
+    avatar.textContent = "🧑‍💻";
 
     const bubble = document.createElement("div");
     bubble.className = "chat-bubble";
 
+    const textEl = document.createElement("div");
+    textEl.className = "chat-text";
+    textEl.textContent = text;
+
+    bubble.appendChild(textEl);
+    row.appendChild(avatar);
+    row.appendChild(bubble);
+    aiChatBody.appendChild(row);
+    aiChatBody.scrollTop = aiChatBody.scrollHeight;
+  }
+
+  function createThinkingAIBubble() {
+    const row = document.createElement("div");
+    row.className = "chat-msg chat-ai";
+
+    const avatar = document.createElement("div");
+    avatar.className = "chat-avatar";
+    avatar.textContent = "🤖";
+
+    const bubble = document.createElement("div");
+    bubble.className = "chat-bubble";
+
+    const textEl = document.createElement("div");
+    textEl.className = "chat-text";
+    textEl.innerHTML =
+      '<span class="ai-thinking"><span class="thinking-spark">✦</span> Hoàng-Gemini đang sáng tác lời chúc<span class="thinking-dots"><i></i><i></i><i></i></span></span>';
+
+    bubble.appendChild(textEl);
     row.appendChild(avatar);
     row.appendChild(bubble);
     aiChatBody.appendChild(row);
     aiChatBody.scrollTop = aiChatBody.scrollHeight;
 
-    if (!stream) {
-      bubble.textContent = content;
-      return;
-    }
+    return { bubble, textEl };
+  }
 
-    isStreamingAI = true;
+  function attachBubbleFooter(bubble, plainText, sourceLabel) {
+    const footer = document.createElement("div");
+    footer.className = "chat-bubble-footer";
+
+    const tag = document.createElement("span");
+    tag.className = "chat-source-tag";
+    tag.textContent = sourceLabel;
+
+    const copyBtn = document.createElement("button");
+    copyBtn.type = "button";
+    copyBtn.className = "btn-copy-wish";
+    copyBtn.textContent = "📋 Sao chép";
+    copyBtn.addEventListener("click", async () => {
+      const cleanCopy = plainText.replace(/\*\*([^*]+)\*\*/g, "$1");
+      try {
+        await navigator.clipboard.writeText(cleanCopy);
+        copyBtn.textContent = "✔ Đã chép!";
+        audioEngine.playPopSound();
+        window.setTimeout(() => {
+          copyBtn.textContent = "📋 Sao chép";
+        }, 1800);
+      } catch {
+        copyBtn.textContent = "✔ Xong";
+      }
+    });
+
+    footer.appendChild(tag);
+    footer.appendChild(copyBtn);
+    bubble.appendChild(footer);
+    aiChatBody.scrollTop = aiChatBody.scrollHeight;
+  }
+
+  function streamIntoAIBubble(target, content, sourceLabel) {
+    const { bubble, textEl } = target;
     let idx = 0;
+    const stepSize = content.length > 260 ? 5 : 3;
+
     const step = () => {
-      idx += 3;
-      bubble.textContent = content.slice(0, idx);
+      idx = Math.min(content.length, idx + stepSize);
+      const slice = content.slice(0, idx);
+      textEl.innerHTML = formatSafeAIMessage(slice);
       aiChatBody.scrollTop = aiChatBody.scrollHeight;
+
       if (idx < content.length) {
-        window.setTimeout(step, 18);
+        window.setTimeout(step, 16);
       } else {
-        isStreamingAI = false;
-        burstConfetti(width * 0.5, height * 0.45, 32);
+        attachBubbleFooter(bubble, content, sourceLabel);
+        setAIControlsDisabled(false);
+        burstConfetti(width * 0.5, height * 0.45, 34);
       }
     };
     step();
   }
 
+  async function requestGeminiWish(displayQuestion, promptForAI, fallbackReply) {
+    if (isBusyAI) return;
+    setAIControlsDisabled(true);
+    audioEngine.playPopSound();
+
+    appendUserBubble(displayQuestion);
+    const aiTarget = createThinkingAIBubble();
+
+    let replyText = "";
+    let sourceLabel = "✦ Powered by Google Gemini";
+
+    if (window.location.protocol !== "file:") {
+      const controller = new AbortController();
+      const timeoutId = window.setTimeout(() => controller.abort(), 22000);
+
+      try {
+        const res = await fetch("/api/chat", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            message: promptForAI,
+            history: chatHistory
+          }),
+          signal: controller.signal
+        });
+        window.clearTimeout(timeoutId);
+
+        const data = await res.json().catch(() => ({}));
+        if (res.ok && data && data.ok && typeof data.reply === "string") {
+          replyText = data.reply.trim();
+          setAIStatusBadge(true, data.latencyMs);
+          chatHistory.push(
+            { role: "user", text: promptForAI },
+            { role: "model", text: replyText }
+          );
+          if (chatHistory.length > 10) {
+            chatHistory = chatHistory.slice(-10);
+          }
+        } else {
+          setAIStatusBadge(false);
+        }
+      } catch {
+        window.clearTimeout(timeoutId);
+        setAIStatusBadge(false);
+      }
+    } else {
+      setAIStatusBadge(false);
+    }
+
+    if (!replyText) {
+      replyText = fallbackReply;
+      sourceLabel = "✦ FHM.ADG Smart Preset";
+    }
+
+    streamIntoAIBubble(aiTarget, replyText, sourceLabel);
+  }
+
   promptChips.forEach((chip) => {
     chip.addEventListener("click", () => {
-      if (isStreamingAI) return;
+      if (isBusyAI) return;
       const key = chip.getAttribute("data-prompt");
       const item = PRESET_PROMPTS[key];
       if (!item) return;
 
-      audioEngine.playPopSound();
-      appendChatMessage("user", item.question, false);
-      window.setTimeout(() => {
-        appendChatMessage("ai", item.answer, true);
-      }, 220);
+      requestGeminiWish(item.question, item.aiPrompt, item.fallback);
     });
   });
 
   aiPromptForm.addEventListener("submit", (e) => {
     e.preventDefault();
-    if (isStreamingAI) return;
+    if (isBusyAI) return;
     const text = aiCustomInput.value.trim();
     if (!text) return;
 
     aiCustomInput.value = "";
-    audioEngine.playPopSound();
-    appendChatMessage("user", text, false);
-
-    const reply = generateSmartCustomReply(text);
-    window.setTimeout(() => {
-      appendChatMessage("ai", reply, true);
-    }, 240);
+    requestGeminiWish(text, text, generateSmartCustomReply(text));
   });
+
+  if (btnClearChat) {
+    btnClearChat.addEventListener("click", () => {
+      if (isBusyAI) return;
+      chatHistory = [];
+      audioEngine.playPopSound();
+      aiChatBody.innerHTML = `
+        <div class="chat-msg chat-ai">
+          <div class="chat-avatar">🤖</div>
+          <div class="chat-bubble">
+            <div class="chat-text">${INITIAL_WELCOME_HTML}</div>
+          </div>
+        </div>
+      `;
+    });
+  }
 
   /* ------------------------------------------------------------------------
    * 6. TERMINAL DEPLOY SIMULATION

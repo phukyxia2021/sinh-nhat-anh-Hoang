@@ -1,0 +1,14 @@
+{
+  "name": "sinh-nhat-anh-hoang-fhm-adg",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Thiệp chúc mừng sinh nhật AI tương tác dành tặng Anh Phạm Ngọc Hoàng - Giám đốc FHM.ADG",
+  "scripts": {
+    "dev": "node dev-server.mjs",
+    "start": "node dev-server.mjs"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
