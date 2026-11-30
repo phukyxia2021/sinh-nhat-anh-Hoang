@@ -150,7 +150,7 @@ server.listen(PORT, () => {
   const health = getHealthStatus(process.env);
   console.log(`\n🎂 Server Sinh Nhật Anh Hoàng đang chạy tại: http://localhost:${PORT}`);
   if (health.configured) {
-    console.log(`🤖 Gemini AI: ĐÃ SẴN SÀNG (Model ưu tiên: ${health.preferredModel})\n`);
+    console.log(`🤖 Gehihi AI: ĐÃ SẴN SÀNG (${health.preferredModel})\n`);
   } else {
     console.log(`⚠️  Chưa tìm thấy GEMINI_API_KEY trong file .env (Đang chạy chế độ lời chúc thông minh dự phòng).`);
     console.log(`👉 Tạo file .env từ .env.example và điền GEMINI_API_KEY để bật AI thật!\n`);

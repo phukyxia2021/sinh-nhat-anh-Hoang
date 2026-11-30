@@ -524,7 +524,7 @@
     if (lower.includes("dự án") || lower.includes("khách hàng") || lower.includes("tiền") || lower.includes("lương") || lower.includes("thưởng")) {
       return `💎 [FHM.ADG Growth Engine]\n\nVới prompt "${userText}": Chúc **Anh Hoàng** tuổi mới ký đâu thắng đó, dự án phần mềm mở rộng liên tục, margin vượt chuẩn, đưa **FHM.ADG** trở thành ngôi sao sáng nhất FPT Software! 🚀💰`;
     }
-    return `✨ [HoangPN1-Ultra-AI]\n\nTừ cảm hứng "${userText}": Kính chúc **Anh Phạm Ngọc Hoàng** — Giám đốc **FHM.ADG** một tuổi mới bứt phá ngoạn mục! Chúc đam mê lập trình và trí tuệ nhân tạo luôn mang lại cho Anh thật nhiều niềm vui, thành tựu lớn và hạnh phúc trọn vẹn bên gia đình cùng tập thể FHM.ADG! 🤖🎂🧡`;
+    return `✨ [XiaPK1 × Gehihi AI]\n\nTừ cảm hứng "${userText}": Kính chúc **Anh Phạm Ngọc Hoàng** — Giám đốc **FHM.ADG** một tuổi mới bứt phá ngoạn mục! Chúc đam mê lập trình và trí tuệ nhân tạo luôn mang lại cho Anh thật nhiều niềm vui, thành tựu lớn và hạnh phúc trọn vẹn bên gia đình cùng tập thể FHM.ADG! 🤖🎂🧡`;
   }
 
   function escapeHtml(str) {
@@ -537,7 +537,8 @@
   }
 
   function formatSafeAIMessage(rawText) {
-    let safe = escapeHtml(rawText);
+    const normalized = rawText.replace(/\bGemini\b/gi, "Gehihi");
+    let safe = escapeHtml(normalized);
     safe = safe.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
     safe = safe.replace(/(^|[^*])\*([^*\n]+)\*/g, "$1<em>$2</em>");
     return safe;
@@ -558,13 +559,13 @@
     if (!aiLatencyEl) return;
     if (online) {
       aiLatencyEl.classList.remove("is-offline");
-      aiLatencyEl.textContent = latencyMs ? `⚡ ${(latencyMs / 1000).toFixed(1)}s • Gemini` : "⚡ Gemini Live";
-      aiLatencyEl.title = "Đang kết nối trực tiếp với Google Gemini AI";
-      if (aiModelNameEl) aiModelNameEl.textContent = "HoangPN1 × Gemini AI";
+      aiLatencyEl.textContent = latencyMs ? `⚡ ${(latencyMs / 1000).toFixed(1)}s • Gehihi` : "⚡ Gehihi Live";
+      aiLatencyEl.title = "Đang kết nối trực tiếp với Gehihi AI";
+      if (aiModelNameEl) aiModelNameEl.textContent = "XiaPK1 × Gehihi AI";
     } else {
       aiLatencyEl.classList.add("is-offline");
       aiLatencyEl.textContent = "⚡ Chế độ dự phòng";
-      aiLatencyEl.title = "Chưa cấu hình GEMINI_API_KEY hoặc đang mở offline — tự động dùng bộ lời chúc thông minh có sẵn";
+      aiLatencyEl.title = "Đang dùng bộ lời chúc thông minh có sẵn của FHM.ADG";
     }
   }
 
@@ -698,7 +699,7 @@
     const aiTarget = createThinkingAIBubble();
 
     let replyText = "";
-    let sourceLabel = "✦ Powered by Google Gemini";
+    let sourceLabel = "✦ Powered by XiaPK1 × Gehihi AI";
 
     if (window.location.protocol !== "file:") {
       const controller = new AbortController();
