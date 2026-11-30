@@ -468,7 +468,7 @@
   });
 
   /* ------------------------------------------------------------------------
-   * 5. HOÀNG-GEMINI: TRỢ LÝ AI TẠO LỜI CHÚC THÔNG MINH (GOOGLE GEMINI LIVE API)
+   * 5. XIA-GEHIHI: TRỢ LÝ AI TẠO LỜI CHÚC THÔNG MINH (GOOGLE GEMINI LIVE API)
    * ------------------------------------------------------------------------ */
   const aiChatBody = document.getElementById("ai-chat-body");
   const aiPromptForm = document.getElementById("ai-prompt-form");
@@ -480,7 +480,7 @@
   const promptChips = document.querySelectorAll(".prompt-chip");
 
   const INITIAL_WELCOME_HTML =
-    'Xin chào! Mình là <strong>Hoàng-Gemini</strong> của đại gia đình <strong>FHM.ADG</strong>. Hãy chọn nhanh một chủ đề bên dưới hoặc nhập tên bạn / ý tưởng bất kỳ <em>(VD: "Anh Tuấn team AI chúc sếp thắng lớn", "Làm thơ lục bát tặng anh Hoàng")</em> để mình sáng tác lời chúc độc bản nhé! ✨';
+    'Xin chào! Mình là <strong>Xia-Gehihi</strong> của đại gia đình <strong>FHM.ADG</strong>. Hãy chọn nhanh một chủ đề bên dưới hoặc nhập tên bạn / ý tưởng bất kỳ <em>(VD: "Anh Tuấn team AI chúc sếp thắng lớn", "Làm thơ lục bát tặng anh Hoàng")</em> để mình sáng tác lời chúc độc bản nhé! ✨';
 
   const PRESET_PROMPTS = {
     vision: {
@@ -488,7 +488,7 @@
       aiPrompt:
         "Hãy sáng tác một lời chúc mừng sinh nhật thật ấn tượng, truyền cảm hứng dành cho Anh Phạm Ngọc Hoàng — Giám đốc đơn vị FHM.ADG với tầm nhìn AI-First Leader tiên phong ứng dụng AI vào kỹ thuật phần mềm.",
       fallback:
-        "🤖 [Hoàng-Gemini Analysis Complete]\n\nChúc mừng sinh nhật **Anh Phạm Ngọc Hoàng** — vị Giám đốc tiên phong đưa tư duy AI vào từng dòng code và quy trình sản xuất phần mềm tại **FHM.ADG**!\n\nTuổi mới chúc Anh luôn giữ vững ngọn lửa công nghệ, mỗi quyết định chiến lược đều sắc bén như mô hình AI thế hệ mới nhất, dẫn dắt FHM.ADG chinh phục những siêu dự án toàn cầu! 🚀🧡"
+        "🤖 [Xia-Gehihi Analysis Complete]\n\nChúc mừng sinh nhật **Anh Phạm Ngọc Hoàng** — vị Giám đốc tiên phong đưa tư duy AI vào từng dòng code và quy trình sản xuất phần mềm tại **FHM.ADG**!\n\nTuổi mới chúc Anh luôn giữ vững ngọn lửa công nghệ, mỗi quyết định chiến lược đều sắc bén như mô hình AI thế hệ mới nhất, dẫn dắt FHM.ADG chinh phục những siêu dự án toàn cầu! 🚀🧡"
     },
     code: {
       question: "Review 'Source Code' tuổi mới của Sếp Hoàng giúp anh em với!",
@@ -624,7 +624,7 @@
     const textEl = document.createElement("div");
     textEl.className = "chat-text";
     textEl.innerHTML =
-      '<span class="ai-thinking"><span class="thinking-spark">✦</span> Hoàng-Gemini đang sáng tác lời chúc<span class="thinking-dots"><i></i><i></i><i></i></span></span>';
+      '<span class="ai-thinking"><span class="thinking-spark">✦</span> Xia-Gehihi đang sáng tác lời chúc<span class="thinking-dots"><i></i><i></i><i></i></span></span>';
 
     bubble.appendChild(textEl);
     row.appendChild(avatar);
