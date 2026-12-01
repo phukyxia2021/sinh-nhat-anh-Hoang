@@ -60,7 +60,7 @@ body {
   line-height: 1.6;
   min-height: 100dvh;
   overflow-x: hidden;
-  padding-bottom: calc(92px + env(safe-area-inset-bottom, 0px));
+  padding-bottom: env(safe-area-inset-bottom, 0px);
 }
 
 /* Canvas lớp nền & pháo hoa */
@@ -442,11 +442,6 @@ body {
   color: var(--text-secondary);
 }
 
-.hud-live {
-  color: var(--ai-cyan);
-  font-weight: 600;
-}
-
 .portrait-img-wrapper {
   position: relative;
   border-radius: 16px;
@@ -621,7 +616,7 @@ body {
 }
 
 /* ==========================================================================
-   SECTION HEADERS & BENTO METRICS
+   SECTION HEADERS
    ========================================================================== */
 .section-header {
   text-align: center;
@@ -647,53 +642,6 @@ body {
 .section-subtitle {
   font-size: 0.92rem;
   color: var(--text-secondary);
-}
-
-.bento-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 12px;
-}
-
-.bento-card {
-  background: var(--bg-surface);
-  border: 1px solid var(--border-glass);
-  border-radius: var(--radius-lg);
-  padding: 16px 14px;
-  transition: transform 0.22s ease, border-color 0.22s ease;
-}
-
-.bento-card:hover {
-  transform: translateY(-3px);
-  border-color: rgba(255, 160, 64, 0.45);
-}
-
-.bento-icon {
-  font-size: 1.5rem;
-  margin-bottom: 8px;
-}
-
-.bento-value {
-  font-family: var(--font-mono);
-  font-size: 1.35rem;
-  font-weight: 800;
-  background: linear-gradient(90deg, var(--fpt-gold), var(--fpt-orange));
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  margin-bottom: 2px;
-}
-
-.bento-title {
-  font-size: 0.92rem;
-  font-weight: 700;
-  margin-bottom: 4px;
-}
-
-.bento-desc {
-  font-size: 0.79rem;
-  color: var(--text-secondary);
-  line-height: 1.45;
 }
 
 /* ==========================================================================
@@ -1314,7 +1262,7 @@ body {
 }
 
 /* ==========================================================================
-   FOOTER & FLOATING REACTION DOCK (ĐẶC BIỆT CHO MOBILE)
+   FOOTER
    ========================================================================== */
 .footer {
   position: relative;
@@ -1334,90 +1282,6 @@ body {
   margin-top: 4px;
   font-family: var(--font-mono);
   font-size: 0.72rem;
-}
-
-.floating-dock {
-  position: fixed;
-  left: 50%;
-  bottom: calc(12px + env(safe-area-inset-bottom, 0px));
-  transform: translateX(-50%);
-  z-index: 80;
-  width: calc(100% - 24px);
-  max-width: 440px;
-  display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  gap: 6px;
-  padding: 7px 8px;
-  border-radius: 22px;
-  background: rgba(13, 18, 36, 0.88);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(255, 150, 60, 0.35);
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
-}
-
-.dock-btn {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 2px;
-  padding: 6px 2px;
-  border-radius: 14px;
-  border: none;
-  background: transparent;
-  color: var(--text-primary);
-  cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
-  transition: background 0.15s ease, transform 0.12s ease;
-}
-
-.dock-btn:active {
-  transform: scale(0.9);
-  background: rgba(255, 115, 0, 0.2);
-}
-
-.dock-emoji {
-  font-size: 1.25rem;
-  line-height: 1.1;
-}
-
-.dock-count,
-.dock-lbl {
-  font-family: var(--font-mono);
-  font-size: 0.64rem;
-  font-weight: 700;
-  color: var(--fpt-gold);
-}
-
-.dock-lbl {
-  color: var(--text-secondary);
-  font-family: var(--font-sans);
-  font-weight: 600;
-}
-
-/* Emoji bay lên khi chạm */
-.flying-emoji {
-  position: fixed;
-  z-index: 95;
-  font-size: 1.85rem;
-  pointer-events: none;
-  animation: floatUpEmoji 1.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-}
-
-@keyframes floatUpEmoji {
-  0% {
-    opacity: 1;
-    transform: translate(-50%, 0) scale(0.7) rotate(0deg);
-  }
-  50% {
-    opacity: 1;
-    transform: translate(calc(-50% + var(--drift, 20px)), -130px) scale(1.25) rotate(var(--rot, 12deg));
-  }
-  100% {
-    opacity: 0;
-    transform: translate(calc(-50% + var(--drift, -18px)), -260px) scale(0.95) rotate(calc(var(--rot, 12deg) * -1));
-  }
 }
 
 /* ==========================================================================
@@ -1450,15 +1314,6 @@ body {
 
   .portrait-frame {
     max-width: 400px;
-  }
-
-  .bento-grid {
-    grid-template-columns: repeat(4, 1fr);
-    gap: 16px;
-  }
-
-  .bento-card {
-    padding: 22px 18px;
   }
 
   .dual-grid {
