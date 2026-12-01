@@ -6,3 +6,15 @@
   from = "/api/chat"
   to = "/.netlify/functions/chat"
   status = 200
+
+[[redirects]]
+  from = "/api/*"
+  to = "/404"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/dev-server.mjs"
+  to = "/404"
+  status = 404
+  force = true

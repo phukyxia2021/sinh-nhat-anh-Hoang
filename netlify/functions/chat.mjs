@@ -1,4 +1,4 @@
-import { generateBirthdayWish, getHealthStatus } from "../../lib/gemini-birthday.mjs";
+import { generateBirthdayWish, getHealthStatus } from "../../api/_lib/gemini-birthday.mjs";
 
 const JSON_HEADERS = {
   "Content-Type": "application/json; charset=utf-8",

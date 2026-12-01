@@ -1,4 +1,4 @@
-import { generateBirthdayWish, getHealthStatus } from "../lib/gemini-birthday.mjs";
+import { generateBirthdayWish, getHealthStatus } from "./_lib/gemini-birthday.mjs";
 
 export default async function handler(req, res) {
   res.setHeader("Access-Control-Allow-Origin", "*");

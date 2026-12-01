@@ -8,7 +8,7 @@ import http from "node:http";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { generateBirthdayWish, getHealthStatus } from "./lib/gemini-birthday.mjs";
+import { generateBirthdayWish, getHealthStatus } from "./api/_lib/gemini-birthday.mjs";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
